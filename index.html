@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ամփոփիչ աշխատանք | 5-րդ դասարան</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-icon">💻</div>
+    <h1>Ամփոփիչ աշխատանք</h1>
+    <p>5-րդ դասարան | Թվային գրագիտություն և համակարգչային գիտություն</p>
+</header>
+
+<main class="container">
+
+    <section class="student-card">
+        <h2>👩‍🎓 Սովորողի տվյալներ</h2>
+
+        <div class="student-inputs">
+            <label>
+                Անուն, ազգանուն
+                <input type="text" id="studentName" placeholder="Մուտքագրիր անունդ">
+            </label>
+
+            <label>
+                Դասարան
+                <input type="text" id="studentClass" placeholder="Օրինակ՝ 5Ա">
+            </label>
+
+            <label>
+                Ամսաթիվ
+                <input type="date" id="studentDate">
+            </label>
+        </div>
+    </section>
+
+    <section class="status-card">
+        <div class="timer">
+            ⏱ Մնացած ժամանակը
+            <strong id="timer">45:00</strong>
+        </div>
+
+        <div class="progress-info">
+            <span>Առաջընթաց</span>
+            <strong id="progressText">0 / 10</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+    </section>
+
+    <section class="rules">
+        <h3>📌 Աշխատանքի կանոնները</h3>
+        <ul>
+            <li>Աշխատիր ինքնուրույն։</li>
+            <li>Ուշադիր կարդա յուրաքանչյուր առաջադրանք։</li>
+            <li>Յուրաքանչյուր ճիշտ պատասխան գնահատվում է 1 միավոր։</li>
+            <li>Ընդհանուր գնահատականը՝ 10 միավոր։</li>
+            <li>Կատարիր նաև գործնական առաջադրանքները։</li>
+            <li>Աշխատանքն ավարտելուց հետո սեղմիր «Ավարտել և գնահատվել» կոճակը։</li>
+        </ul>
+    </section>
+
+    <form id="quizForm">
+
+        <section class="topic-section">
+            <div class="section-heading security">
+                <span>01</span>
+                <div>
+                    <h2>🔐 Էլեկտրոնային ապահովություն</h2>
+                    <p>Տեղեկատվություն, տվյալներ, գաղտնիություն և անվտանգություն</p>
+                </div>
+            </div>
+
+            <div id="securityQuestions"></div>
+        </section>
+
+        <section class="topic-section">
+            <div class="section-heading tools">
+                <span>02</span>
+                <div>
+                    <h2>🛠 Աշխատում ենք թվային գործիքներով</h2>
+                    <p>Տեքստեր, պատկերներ, աղյուսակներ և առցանց համագործակցություն</p>
+                </div>
+            </div>
+
+            <div id="toolsQuestions"></div>
+        </section>
+
+    </form>
+
+    <section class="practical-section">
+        <div class="section-heading practical-heading">
+            <span>03</span>
+            <div>
+                <h2>⚡ Գործնական առաջադրանքներ</h2>
+                <p>Կիրառիր ստացած գիտելիքներդ</p>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>1. Ստեղծիր ապահով գաղտնաբառ</h3>
+            <p>Գրի՛ր օրինակելի ուժեղ գաղտնաբառ, որը պարունակում է մեծատառ, փոքրատառ, թիվ և հատուկ նշան։</p>
+            <input type="text" id="passwordInput" placeholder="Մուտքագրիր գաղտնաբառը">
+            <button type="button" onclick="checkPassword()">Ստուգել</button>
+            <p id="passwordFeedback" class="feedback"></p>
+        </div>
+
+        <div class="task-card">
+            <h3>2. Տարբերակիր տեղեկատվության աղբյուրները</h3>
+            <p>Ընտրիր կարգավորված տվյալների աղբյուրը։</p>
+            <select id="sourceTask">
+                <option value="">Ընտրիր պատասխանը</option>
+                <option value="chat">Ընկերների զրույցը</option>
+                <option value="table">Էլեկտրոնային աղյուսակը</option>
+                <option value="conversation">Պատահական խոսակցությունը</option>
+            </select>
+            <button type="button" onclick="checkSource()">Ստուգել</button>
+            <p id="sourceFeedback" class="feedback"></p>
+        </div>
+
+        <div class="task-card">
+            <h3>3. Ընտրիր ճիշտ գործողությունը</h3>
+            <p>Անծանոթ մարդը համացանցում խնդրում է ուղարկել քո տան հասցեն։ Ի՞նչ կանես։</p>
+            <select id="safetyTask">
+                <option value="">Ընտրիր պատասխանը</option>
+                <option value="send">Կուղարկեմ հասցեն։</option>
+                <option value="ignore">Չեմ տրամադրի անձնական տվյալները և կտեղեկացնեմ մեծահասակին։</option>
+                <option value="publish">Կհրապարակեմ հասցեն բոլորի համար։</option>
+            </select>
+            <button type="button" onclick="checkSafety()">Ստուգել</button>
+            <p id="safetyFeedback" class="feedback"></p>
+        </div>
+
+        <div class="task-card">
+            <h3>4. Լրացրու թվային աղյուսակը</h3>
+            <p>Մուտքագրիր երեք օրվա ընթացքում կարդացած էջերի քանակը և հաշվիր ընդհանուր գումարը։</p>
+
+            <div class="mini-table">
+                <table>
+                    <tr>
+                        <th>Օր</th>
+                        <th>Էջերի քանակ</th>
+                    </tr>
+                    <tr>
+                        <td>Երկուշաբթի</td>
+                        <td><input type="number" id="page1" min="0"></td>
+                    </tr>
+                    <tr>
+                        <td>Երեքշաբթի</td>
+                        <td><input type="number" id="page2" min="0"></td>
+                    </tr>
+                    <tr>
+                        <td>Չորեքշաբթի</td>
+                        <td><input type="number" id="page3" min="0"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <button type="button" onclick="calculatePages()">Հաշվել</button>
+            <p id="pagesFeedback" class="feedback"></p>
+        </div>
+
+        <div class="task-card">
+            <h3>5. Առցանց համագործակցություն</h3>
+            <p>Ընտրիր առցանց համագործակցության ճիշտ կանոնները։</p>
+
+            <label class="check-option">
+                <input type="checkbox" name="cooperation" value="respect">
+                Հարգել թիմակիցների կարծիքը։
+            </label>
+
+            <label class="check-option">
+                <input type="checkbox" name="cooperation" value="comment">
+                Աշխատանքում կատարել օգտակար մեկնաբանություններ։
+            </label>
+
+            <label class="check-option">
+                <input type="checkbox" name="cooperation" value="delete">
+                Առանց թույլտվության ջնջել ուրիշի աշխատանքը։
+            </label>
+
+            <label class="check-option">
+                <input type="checkbox" name="cooperation" value="share">
+                Կիսվել գաղափարներով և առաջարկներով։
+            </label>
+
+            <button type="button" onclick="checkCooperation()">Ստուգել</button>
+            <p id="cooperationFeedback" class="feedback"></p>
+        </div>
+
+    </section>
+
+    <section class="finish-section">
+        <h2>🏁 Ավարտիր աշխատանքը</h2>
+        <p>Ստուգիր պատասխաններդ և ավարտիր աշխատանքը։</p>
+        <button type="button" id="finishBtn" onclick="finishQuiz()">
+            Ավարտել և գնահատվել
+        </button>
+    </section>
+
+    <section id="resultSection" class="result-section hidden">
+    <div class="trophy">🏆</div>
+    <h2>ԱՇԽԱՏԱՆՔԻ ԱՐԴՅՈՒՆՔՆԵՐԸ</h2>
+
+    <p id="resultStudent"></p>
+
+    <div class="score-circle">
+        <strong id="finalScore">0 / 10</strong>
+        <span>Միավոր</span>
+    </div>
+
+    <h3 id="resultMessage"></h3>
+    <p id="practicalResult"></p>
+</section>
+
+<section class="print-section">
+    <button type="button" onclick="printFullWork()">
+        🖨 Տպել ամբողջ աշխատանքը
+    </button>
+</section>
+
+<div id="printContent"></div>
+        <div class="trophy">🏆</div>
+        <h2>ԱՇԽԱՏԱՆՔՆ ԱՎԱՐՏՎԱԾ Է</h2>
+
+        <p id="resultStudent"></p>
+
+        <div class="score-circle">
+            <strong id="finalScore">0 / 10</strong>
+            <span>Միավոր</span>
+        </div>
+
+        <h3 id="resultMessage"></h3>
+
+        <p id="practicalResult"></p>
+
+        <button onclick="window.print()" class="print-btn">🖨 Տպել արդյունքը</button>
+        <button onclick="restartQuiz()" class="restart-btn">Կրկին սկսել</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>Սովորի՛ր, փորձի՛ր, ստեղծի՛ր։</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

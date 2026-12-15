@@ -1,0 +1,494 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #5146b5;
+    --secondary: #268bce;
+    --background: #f3f5fb;
+    --text: #263248;
+    --green: #1c9b70;
+    --red: #dc5252;
+    --border: #e1e5ef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Armenian', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.main-header {
+    text-align: center;
+    padding: 35px 15px;
+    color: white;
+    background: linear-gradient(135deg, #5146b5, #278fce);
+}
+
+.header-icon {
+    font-size: 45px;
+}
+
+.main-header h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.main-header p {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.student-card,
+.status-card,
+.rules,
+.topic-section,
+.practical-section,
+.finish-section,
+.result-section {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(35, 48, 80, 0.06);
+}
+
+.student-card h2 {
+    margin-bottom: 18px;
+    color: var(--primary);
+}
+
+.student-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.student-inputs label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(81, 70, 181, 0.1);
+}
+
+.status-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.timer,
+.progress-info {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.timer strong {
+    color: var(--red);
+    margin-left: 10px;
+    font-size: 22px;
+}
+
+.progress-info {
+    text-align: right;
+}
+
+.progress-info strong {
+    color: var(--primary);
+    margin-left: 8px;
+}
+
+.progress-track {
+    grid-column: 1 / -1;
+    height: 11px;
+    background: #e8eaf3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #5146b5, #29b5a2);
+    transition: width 0.3s;
+}
+
+.rules {
+    background: #f0f2ff;
+    border-left: 5px solid var(--primary);
+}
+
+.rules h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.rules ul {
+    padding-left: 23px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading > span {
+    min-width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #eeedff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #7a8495;
+}
+
+.security h2 {
+    color: #6655c4;
+}
+
+.tools h2 {
+    color: #1689aa;
+}
+
+.practical-heading h2 {
+    color: #db8c24;
+}
+
+.question-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    transition: 0.2s;
+}
+
+.question-card:hover {
+    border-color: #b7b0e8;
+}
+
+.question-card h3 {
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.question-number {
+    color: var(--primary);
+    font-weight: 800;
+    margin-right: 7px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin: 5px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #f2f1ff;
+}
+
+.option input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 17px;
+}
+
+.task-card h3 {
+    color: #bc7c1c;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.task-card p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.task-card input[type="text"],
+.task-card input[type="number"],
+.task-card select {
+    max-width: 480px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+button {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 8px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.feedback {
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.success {
+    color: var(--green);
+}
+
+.error {
+    color: var(--red);
+}
+
+.mini-table {
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.mini-table table {
+    width: 100%;
+    max-width: 480px;
+    border-collapse: collapse;
+}
+
+.mini-table th,
+.mini-table td {
+    border: 1px solid var(--border);
+    padding: 8px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.mini-table th {
+    background: #efefff;
+    color: var(--primary);
+}
+
+.mini-table td input {
+    margin: 0;
+    max-width: 130px;
+}
+
+.check-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.check-option input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.finish-section {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.finish-section h2 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+#finishBtn {
+    background: linear-gradient(135deg, #5146b5, #278fce);
+    padding: 15px 35px;
+    font-size: 16px;
+}
+
+.result-section {
+    text-align: center;
+    padding: 35px;
+    border: 2px solid #d8d4fa;
+}
+
+.hidden {
+    display: none;
+}
+
+.trophy {
+    font-size: 65px;
+}
+
+.result-section h2 {
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.score-circle {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5146b5, #278fce);
+    color: white;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-circle strong {
+    font-size: 31px;
+}
+
+.score-circle span {
+    font-size: 13px;
+}
+
+.print-btn {
+    background: #208a68;
+}
+
+.restart-btn {
+    background: #657184;
+}
+
+footer {
+    background: #263248;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .student-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .status-card {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-info {
+        text-align: left;
+    }
+
+    .main-header h1 {
+        font-size: 23px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .student-card,
+    .topic-section,
+    .practical-section {
+        padding: 16px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .main-header,
+    .status-card,
+    .rules,
+    .topic-section,
+    .practical-section,
+    .finish-section,
+    footer,
+    .print-btn,
+    .restart-btn {
+        display: none !important;
+    }
+
+    .container {
+        margin: 0;
+        padding: 0;
+    }
+
+    .result-section {
+        display: block !important;
+        box-shadow: none;
+        border: 1px solid #aaa;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+}
+.print-section {
+    text-align: center;
+    margin: 20px 0 35px;
+}
+
+.print-section button {
+    background: #208a68;
+    font-size: 16px;
+    padding: 15px 30px;
+}
